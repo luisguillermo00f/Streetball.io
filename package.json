@@ -1,0 +1,18 @@
+{
+  "name": "basketball-game",
+  "version": "1.0.0",
+  "description": "Un juego de baloncesto arcade con **físicas reales en tiempo real**, **IA que toma decisiones** y profundidad 3D simulada sobre un render 2D (Canvas). Pensado como **base sólida y escalable**, no como prototipo desechable.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "online": "node server-online.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "express": "^5.2.1",
+    "socket.io": "^4.8.3"
+  }
+}

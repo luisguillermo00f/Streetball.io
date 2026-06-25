@@ -1,0 +1,17 @@
+{
+  "name": "Streetball Basketball 2.5D",
+  "short_name": "Streetball",
+  "description": "Arcade basketball game with 2.5D physics and custom stickman visuals.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05060a",
+  "theme_color": "#ff5e00",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

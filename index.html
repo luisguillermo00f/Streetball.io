@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Streetball" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <title>STREETBALL · Baloncesto con físicas 2.5D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    window.addEventListener('error', function(e) {
+      var div = document.createElement('div');
+      div.style.position = 'fixed';
+      div.style.top = '10px';
+      div.style.left = '10px';
+      div.style.right = '10px';
+      div.style.padding = '15px';
+      div.style.background = '#ff3a3c';
+      div.style.color = '#fff';
+      div.style.zIndex = '99999';
+      div.style.fontSize = '14px';
+      div.style.fontFamily = 'monospace';
+      div.style.borderRadius = '8px';
+      div.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+      div.style.whiteSpace = 'pre-wrap';
+      div.innerText = 'Error: ' + e.message + '\nAt: ' + e.filename + ':' + e.lineno + ':' + e.colno + '\nStack: ' + (e.error ? e.error.stack : 'N/A');
+      document.body.appendChild(div);
+    });
+    window.addEventListener('unhandledrejection', function(e) {
+      var div = document.createElement('div');
+      div.style.position = 'fixed';
+      div.style.top = '10px';
+      div.style.left = '10px';
+      div.style.right = '10px';
+      div.style.padding = '15px';
+      div.style.background = '#ff3a3c';
+      div.style.color = '#fff';
+      div.style.zIndex = '99999';
+      div.style.fontSize = '14px';
+      div.style.fontFamily = 'monospace';
+      div.style.borderRadius = '8px';
+      div.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+      div.style.whiteSpace = 'pre-wrap';
+      div.innerText = 'Promise Rejection: ' + e.reason;
+      document.body.appendChild(div);
+    });
+
+    // Lock page zoom to prevent changing layout sizes
+    window.addEventListener('wheel', function(e) {
+      if (e.ctrlKey) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    // Lock viewport scroll bounce on iOS Safari
+    document.addEventListener('touchmove', function(e) {
+      const isScrollable = e.target.closest('.customize-form-scroll, .settings-form-scroll, .franchises-list, .challenges-list, .highlights-list, .store-grid, .stats-grid-lobby');
+      if (!isScrollable) {
+        if (e.cancelable) {
+          e.preventDefault();
+        }
+      }
+    }, { passive: false });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.ctrlKey && (e.key === '=' || e.key === '-' || e.key === '+' || e.key === '0')) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="stage">
+      <canvas id="game" width="1280" height="720" tabindex="0"></canvas>
+      <!-- DOM menu overlay (fades/slides over the live canvas) -->
+      <div id="menu" class="menu-root"></div>
+
+      <!-- Mobile Controls Overlay -->
+      <div id="mobile-controls">
+        <!-- Left Side: Movement Joystick -->
+        <div id="virtual-joystick-container">
+          <div id="joystick-base">
+            <div id="joystick-knob"></div>
+          </div>
+        </div>
+
+        <!-- Right Side: Dedicated Action Buttons -->
+        <div id="mobile-action-buttons">
+          <div class="offense-buttons">
+            <button class="m-btn sprint-btn" id="m-btn-sprint">
+              <span class="m-btn-icon">⚡</span>
+              <span class="m-btn-label">CORRER</span>
+            </button>
+            <button class="m-btn pass-btn" id="m-btn-pass">
+              <span class="m-btn-icon">👐</span>
+              <span class="m-btn-label">PASAR</span>
+            </button>
+            <button class="m-btn oop-btn" id="m-btn-oop">
+              <span class="m-btn-icon">🚀</span>
+              <span class="m-btn-label">OOP</span>
+            </button>
+            <button class="m-btn shoot-btn" id="m-btn-shoot">
+              <span class="m-btn-icon">🎯</span>
+              <span class="m-btn-label">TIRAR</span>
+            </button>
+            <button class="m-btn fake-btn" id="m-btn-fake">
+              <span class="m-btn-icon">✨</span>
+              <span class="m-btn-label">AMAGO</span>
+            </button>
+            <button class="m-btn cross-btn" id="m-btn-cross">
+              <span class="m-btn-icon">🔀</span>
+              <span class="m-btn-label">CROSS</span>
+            </button>
+            <button class="m-btn step-btn" id="m-btn-step">
+              <span class="m-btn-icon">↩️</span>
+              <span class="m-btn-label">STEPBACK</span>
+            </button>
+            <button class="m-btn screen-btn" id="m-btn-screen">
+              <span class="m-btn-icon">🛡️</span>
+              <span class="m-btn-label">BLOQUEO</span>
+            </button>
+          </div>
+          <div class="defense-buttons">
+            <button class="m-btn block-btn" id="m-btn-block">
+              <span class="m-btn-icon">🚫</span>
+              <span class="m-btn-label">TAPÓN</span>
+            </button>
+            <button class="m-btn steal-btn" id="m-btn-steal">
+              <span class="m-btn-icon">🖐️</span>
+              <span class="m-btn-label">ROBAR</span>
+            </button>
+            <button class="m-btn switch-btn" id="m-btn-switch">
+              <span class="m-btn-icon">🔄</span>
+              <span class="m-btn-label">CAMBIO</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orientation Lock Overlay -->
+      <div id="rotate-device-overlay">
+        <div class="rotate-icon">🔄</div>
+        <p>Por favor, gira tu dispositivo a horizontal para jugar</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { Game } from './src/core/game.js';
+    const canvas = document.getElementById('game');
+    const menuRoot = document.getElementById('menu');
+    window.game = new Game(canvas, menuRoot);
+
+    // Register Service Worker for auto-updates on Netlify deploy
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          // Poll for updates every 15 seconds
+          setInterval(() => {
+            reg.update();
+          }, 15000);
+        });
+      });
+
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

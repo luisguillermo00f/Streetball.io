@@ -1,0 +1,54 @@
+Listado de rutas de carpetas para el volumen SYSTEM
+El n£mero de serie del volumen es 98B8-9649
+C:.
+³   estructura.txt
+³   index.html
+³   README.md
+³   server.js
+³   styles.css
+³   
+ÃÄÄÄ.claude
+³       launch.json
+³       
+ÀÄÄÄsrc
+    ÃÄÄÄai
+    ³       aiController.js
+    ³       personalities.js
+    ³       
+    ÃÄÄÄanimation
+    ³       animator.js
+    ³       
+    ÃÄÄÄaudio
+    ³       audio.js
+    ³       
+    ÃÄÄÄcore
+    ³       camera.js
+    ³       config.js
+    ³       constants.js
+    ³       game.js
+    ³       input.js
+    ³       math.js
+    ³       projection.js
+    ³       
+    ÃÄÄÄeffects
+    ³       particles.js
+    ³       
+    ÃÄÄÄentities
+    ³       court.js
+    ³       player.js
+    ³       
+    ÃÄÄÄmatch
+    ³       match.js
+    ³       
+    ÃÄÄÄphysics
+    ³       ball.js
+    ³       hoop.js
+    ³       
+    ÃÄÄÄrender
+    ³       character.js
+    ³       renderer.js
+    ³       
+    ÀÄÄÄui
+            hud.js
+            menu.js
+            
